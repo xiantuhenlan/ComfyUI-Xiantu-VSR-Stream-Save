@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "comfyui-xiantu-vsr-stream-save",
+  "displayName": "闲兔 VSR 流式解码保存",
+  "version": "0.1.1",
+  "channel": "stable",
+  "repository": "https://github.com/xiantuhenlan/ComfyUI-Xiantu-VSR-Stream-Save",
+  "updateManifestUrl": "https://raw.githubusercontent.com/xiantuhenlan/ComfyUI-Xiantu-VSR-Stream-Save/main/plugin_manifest.json"
+}

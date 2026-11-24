@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-xiantu-vsr-stream-save"
+version = "0.1.1"
+description = "Independent RelayVSR Flash streaming decode and save node with ComfyUI-process memory protection."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/xiantuhenlan/ComfyUI-Xiantu-VSR-Stream-Save"
+"Bug Tracker" = "https://github.com/xiantuhenlan/ComfyUI-Xiantu-VSR-Stream-Save/issues"
+
+[tool.comfy]
+PublisherId = "xiantuhenlan"
+DisplayName = "闲兔 VSR 流式解码保存"

@@ -1,0 +1,20 @@
+{
+  "version": "0.1.1",
+  "algorithm": "SHA256",
+  "files": {
+    "__init__.py": "a48c540b598b0654d0991feb0c3f360a7d61d9d44d9a6b705a093c79be440f76",
+    "memory_guard.py": "17c8393d2fab71fdcc5098cc10d2b474a75d1d4789f9af3fccbe35b3e0967d9a",
+    "nodes.py": "3719c5135baff6e26d499d91014e3bdaad2b0f5b89c2a14429da9d93a4ddc10f",
+    "stream_decode.py": "93ff3a38794f15aa612f203d529505195593e447dc6367d77bffc7e6d73829eb",
+    "video_writer.py": "07bfaaa3f171626c9a65805552f619858742f3a0c5ad9c7322ee5afac594727f",
+    "README.md": "c52f2adbc03ac7b4298b31445778a0318820429adf66fcf826710df72e7bb177",
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "NOTICE.md": "c16990cc92660fc07d09373816bf19210364c19c0c4dcfe84ce49a308df97c23",
+    "pyproject.toml": "00402880c7561e7fa6efa0d028b307470235251e0577cab44af94ad49fd6d290",
+    "plugin_manifest.json": "4ddff09d494dc28b7a85b83013da4bc760f2cacb751a97748451a2b619aefcad",
+    "requirements.txt": "596f1ab2e00cb0fe63b82c5fff0850dc177b4f86ddc4fc3c9a011d5e077c7e24",
+    ".gitignore": "599e8d09a18b6bac6f70ed12bf96f67e49c4d992ee2601bc173d92fbcb64b11d",
+    ".comfyignore": "9a76a09f764a0cd461c9e2500260c7faebefd2b6ba143c17a43c5213708ca8cc",
+    "run_log.py": "a90b8dcf778cda33fff76826f6956d21d075494b93aa0a2c26938a9ddb367f26"
+  }
+}

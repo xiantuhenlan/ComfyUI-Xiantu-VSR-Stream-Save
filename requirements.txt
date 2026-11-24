@@ -1,0 +1,2 @@
+# Uses the torch, numpy, av and platform memory facilities already supplied by ComfyUI.
+# No additional custom plugin, model download or environment installer is required.
