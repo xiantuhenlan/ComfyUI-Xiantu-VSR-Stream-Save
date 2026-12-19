@@ -56,7 +56,7 @@ class OutputFile:
         self.temporary.unlink(missing_ok=True)
 
 
-def _encode_video(path, frames, width, height, count, fps, audio, guard, progress, metadata=None, telemetry=None):
+def _encode_video(path, frames, width, height, count, fps, audio, guard, progress, metadata=None, telemetry=None, video_batches=1):
     import av
     import numpy as np
     from contextlib import nullcontext
@@ -82,14 +82,30 @@ def _encode_video(path, frames, width, height, count, fps, audio, guard, progres
         video.codec_context.color_range = 1
         audio_stream = None
         if audio is not None:
-            waveform = audio["waveform"][0]
+            traces = audio["waveform"]
+            batches = len(traces)
+            if not batches:
+                raise ValueError("音频缺少有效波形")
+            waveform = traces[0]
             sample_rate = int(audio["sample_rate"])
             layouts = {1:"mono",2:"stereo",3:"2.1",4:"quad",5:"5.0",6:"5.1",7:"6.1",8:"7.1"}
             channels = int(waveform.shape[0])
             if sample_rate <= 0 or channels not in layouts:
                 raise ValueError("原音频的采样率或声道数不受 AAC 支持")
             audio_stream = output.add_stream("aac", rate=sample_rate, layout=layouts[channels])
-            audio_end = min(waveform.shape[-1], math.ceil(sample_rate * count / rate))
+            # One continuous soundtrack stays continuous. With one track per
+            # video batch, align each start to the cumulative frame clock.
+            per_video = batches > 1 and batches == video_batches
+            samples_per_track = int(waveform.shape[-1])
+            total_samples = math.ceil(sample_rate * count / rate)
+            audio_end = total_samples if per_video else min(batches * samples_per_track, total_samples)
+            track_index = 0
+            track_start = 0
+            def track_boundary(index):
+                if per_video:
+                    return math.ceil(sample_rate * count * index / (rate * video_batches))
+                return index * samples_per_track
+            track_end = track_boundary(1)
             audio_position = 0
         written = 0
         for image in frames:
@@ -108,9 +124,21 @@ def _encode_video(path, frames, width, height, count, fps, audio, guard, progres
                 limit = min(audio_end, math.ceil(sample_rate * written / rate))
                 while audio_position < limit:
                     guard.checkpoint(1024 * channels * 4, "封装原音频")
-                    right = min(audio_end, audio_position + 1024)
+                    while audio_position >= track_end and track_index + 1 < batches:
+                        track_index += 1
+                        track_start, track_end = track_end, track_boundary(track_index + 1)
+                    offset = audio_position - track_start
+                    right = min(audio_end, track_end, audio_position + 1024)
                     with phase("原音频 AAC 编码与封装", "原音频封装"):
-                        chunk = waveform[:, audio_position:right].float().to(device="cpu").contiguous().numpy()
+                        waveform = traces[track_index]
+                        if offset < samples_per_track:
+                            right = min(right, track_start + samples_per_track)
+                            part = waveform[:, offset:right - track_start]
+                        else:
+                            # Short tracks leave silence before the next video, never slide its audio earlier.
+                            part = waveform.new_zeros((channels, right - audio_position))
+                        chunk = part.float().to(device="cpu").contiguous().numpy()
+                        del part
                         sound = av.AudioFrame.from_ndarray(chunk, format="fltp", layout=layouts[channels])
                         sound.sample_rate, sound.pts, sound.time_base = sample_rate, audio_position, Fraction(1, sample_rate)
                         output.mux(audio_stream.encode(sound))
@@ -129,7 +157,7 @@ def _encode_video(path, frames, width, height, count, fps, audio, guard, progres
     return written
 
 
-def write_video(path, frames, width, height, count, fps, audio, guard, progress, metadata=None, telemetry=None):
+def write_video(path, frames, width, height, count, fps, audio, guard, progress, metadata=None, telemetry=None, video_batches=1):
     """Decode/quantize on the calling thread; encode CPU arrays in one worker.
 
     Backpressure caps the RGB queue at two frames. Video/model execution and
@@ -185,7 +213,7 @@ def write_video(path, frames, width, height, count, fps, audio, guard, progress,
             import torch
             with torch.inference_mode():
                 result.append(_encode_video(path, arrays(), width, height, count, fps, audio,
-                                            guard, notify_progress, metadata, telemetry))
+                                            guard, notify_progress, metadata, telemetry, video_batches=video_batches))
         except BaseException as exc:
             error.append(exc)
         finally:

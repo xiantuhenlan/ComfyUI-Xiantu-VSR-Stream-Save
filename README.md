@@ -51,5 +51,5 @@
 
 ## 发布与更新
 
-版本：`0.1.1`。仓库：`https://github.com/xiantuhenlan/ComfyUI-Xiantu-VSR-Stream-Save`。更新清单：`https://raw.githubusercontent.com/xiantuhenlan/ComfyUI-Xiantu-VSR-Stream-Save/main/plugin_manifest.json`。
+版本：`0.1.2`。仓库：`https://github.com/xiantuhenlan/ComfyUI-Xiantu-VSR-Stream-Save`。更新清单：`https://raw.githubusercontent.com/xiantuhenlan/ComfyUI-Xiantu-VSR-Stream-Save/main/plugin_manifest.json`。
 完整保留 plugin_manifest.json、pyproject.toml、LICENSE、CHANGELOG.md、integrity 和 tools。

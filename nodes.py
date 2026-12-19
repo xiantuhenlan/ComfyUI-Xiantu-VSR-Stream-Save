@@ -70,7 +70,8 @@ class XiantuVSRDecodeStreamSave:
                 run.note(f"准备流式解码保存：{count} 帧 · {width}×{height} · {fps:g} FPS · 内存保护 {memory_protection}")
                 run.note("流水线：主线程顺序解码/传输 + 独立 CPU 编码线程 · RGB 队列上限 2 帧 · H.264 CRF18、2线程、lookahead8 保持不变")
                 progress.update_absolute(0, count)
-                write_video(target.temporary, frames, width, height, count, fps, audio, guard, update, metadata, run)
+                write_video(target.temporary, frames, width, height, count, fps, audio, guard, update, metadata, run,
+                            video_batches=int(shape[0]))
                 guard.checkpoint(0, "发布完成视频")
                 with run.phase("保存", "发布完整视频文件", "文件发布"):
                     target.publish()

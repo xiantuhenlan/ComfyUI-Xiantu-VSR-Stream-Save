@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-xiantu-vsr-stream-save"
-version = "0.1.1"
+version = "0.1.2"
 description = "Independent RelayVSR Flash streaming decode and save node with ComfyUI-process memory protection."
 readme = "README.md"
 license = { file = "LICENSE" }
